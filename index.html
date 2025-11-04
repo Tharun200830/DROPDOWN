@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click Dropdown Menu</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #d7ffd9, #c8e6c9);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  h2 {
+    color: #1b5e20;
+    margin-bottom: 12px;
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropbtn {
+    background-color: #2e7d32;
+    color: white;
+    padding: 14px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dropbtn:hover {
+    background-color: #388e3c;
+    transform: translateY(-2px);
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 220px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 10px 18px rgba(0,0,0,0.2);
+    top: 60px;
+    left: 0;
+    z-index: 10;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .dropdown-content.show {
+    display: block;
+  }
+
+  .dropdown-content a {
+    color: #333;
+    padding: 12px 18px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+  }
+
+  .dropdown-content a i {
+    color: #43a047;
+    font-size: 18px;
+  }
+
+  .dropdown-content a:hover {
+    background-color: #f1f1f1;
+    transform: translateX(5px);
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  @media (max-width: 600px) {
+    .dropbtn {
+      font-size: 16px;
+      padding: 12px 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Click Dropdown Menu</h2>
+<p>Click the button to open or close the menu.</p>
+
+<div class="dropdown">
+  <button class="dropbtn" id="menuBtn"><i class="fa-solid fa-bars"></i> Menu</button>
+  <div class="dropdown-content" id="dropdownMenu">
+    <a href="#"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="#"><i class="fa-solid fa-user"></i> Profile</a>
+    <a href="#"><i class="fa-solid fa-gear"></i> Settings</a>
+    <a href="#"><i class="fa-solid fa-envelope"></i> Contact</a>
+    <a href="#"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("dropdownMenu");
+
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("show");
+  });
+
+  // Close the menu when clicking outside
+  window.addEventListener("click", (event) => {
+    if (!event.target.matches('#menuBtn') && !event.target.closest('.dropdown')) {
+      menu.classList.remove("show");
+    }
+  });
+</script>
+
+</body>
+</html>
